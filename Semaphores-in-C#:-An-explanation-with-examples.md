@@ -12,7 +12,8 @@ Example 1: Limiting database access
 
 Imagine a database with limited connections. We can use a semaphore with a value of 5 to allow only 5 concurrent connections. Threads attempting to connect will wait if all connections are busy.
 
-Code snippet
+Code snippet:
+`
 SemaphoreSlim dbConnections = new SemaphoreSlim(5);
 
 public void ConnectToDatabase()
@@ -27,6 +28,7 @@ public void ConnectToDatabase()
         dbConnections.Release();
     }
 }
+`
 Use code with caution. [Learn more](https://bard.google.com/faq#coding)
 Example 2: Downloading files concurrently
 
