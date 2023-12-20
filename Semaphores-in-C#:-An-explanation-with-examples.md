@@ -37,18 +37,18 @@ We want to download 5 files simultaneously but restrict the total number of down
 Code snippet
 SemaphoreSlim downloadLimit = new SemaphoreSlim(3);
 
-public async Task DownloadFile(string url)
-{
-    downloadLimit.WaitOne();
-    try
-    {
-        // Download the file
-    }
-    finally
-    {
-        downloadLimit.Release();
-    }
-}
+`public async Task DownloadFile(string url)`
+`{`
+    `downloadLimit.WaitOne();`
+    `try`
+    `{`
+        `// Download the file`
+    `}`
+    `finally`
+    `{`
+        `downloadLimit.Release();`
+    `}`
+`}`
 Use code with caution. [Learn more](https://bard.google.com/faq#coding)
 Additional notes:
 
